@@ -1,80 +1,435 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="darkreader-lock"><!-- le site a ses propres thèmes clair et sombre : Dark Reader ne le modifie pas -->
-<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#179ecc">
 <title>ACP — Association Chrétienne de Production</title>
-<meta name="description" content="ACP accompagne les églises et les associations avant, pendant et après leurs événements : communication, diffusion en direct, films, formation. Éditeur de RégieLive.">
+<meta name="description" content="ACP filme, diffuse et raconte la vie des églises : direct, vidéo, affiche, conseil, formation des bénévoles et RégieLive, notre logiciel de régie du culte.">
 <link rel="canonical" href="https://acproduction-asso.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="ACP">
-<meta property="og:title" content="ACP — Association Chrétienne de Production"><meta property="og:description" content="ACP accompagne les églises et les associations avant, pendant et après leurs événements : communication, diffusion en direct, films, formation. Éditeur de RégieLive."><meta property="og:url" content="https://acproduction-asso.github.io/"><meta property="og:image" content="https://acproduction-asso.github.io/img/direct.webp">
+<meta property="og:title" content="ACP — Vos événements, à l’écran.">
+<meta property="og:description" content="Direct, vidéo, affiche et coulisses : nos bénévoles filment, diffusent et racontent la vie des églises.">
+<meta property="og:url" content="https://acproduction-asso.github.io/"><meta property="og:image" content="https://acproduction-asso.github.io/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ACP — Association Chrétienne de Production","url":"https://acproduction-asso.github.io/","logo":"https://acproduction-asso.github.io/img/logo-fonce.png","email":"acproduction.asso@gmail.com","address":{"@type":"PostalAddress","streetAddress":"114 boulevard Stalingrad","postalCode":"94500","addressLocality":"Champigny-sur-Marne","addressCountry":"FR"},"sameAs":["https://www.youtube.com/channel/UCSpr7Q7mBJWaFpqFQJfIE9g","https://www.helloasso.com/associations/acp-association-chretienne-de-production"]}</script>
 <link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png"><link rel="icon" href="img/icone-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="img/icone-180.png">
-<link rel="preload" href="assets/polices/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script>try{const t=localStorage.getItem("acp-theme");if(t==="clair"||t==="sombre")document.documentElement.dataset.theme=t;}catch(_){}</script>
-</head><body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<header class="l"><a class="logo" href="index.html" aria-label="ACP, accueil"><img class="lf" src="img/logo-fonce.png" alt="ACP" width="73" height="38"><img class="lb" src="img/logo-blanc.png" alt="ACP" width="73" height="38"></a>
- <nav aria-label="Menu principal"><a href="index.html#services">Nos services</a><a href="index.html#realisations">Réalisations</a><a href="index.html#regielive">RégieLive</a><a href="index.html#soutenir">Nous soutenir</a><a href="index.html#contact">Contact</a>
-  <div class="theme" role="group" aria-label="Apparence"><button data-t="auto">Auto</button><button data-t="clair">Clair</button><button data-t="sombre">Sombre</button></div>
-  <details class="menu-m"><summary>Menu</summary><div><a href="index.html#services">Nos services</a><a href="index.html#realisations">Réalisations</a><a href="index.html#regielive">RégieLive</a><a href="index.html#soutenir">Nous soutenir</a><a href="index.html#contact">Contact</a></div></details></nav>
+<meta name="darkreader-lock"><meta name="theme-color" content="#0D1322">
+<style>
+@font-face{font-family:Sch;src:url(f/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--acp:#2D4B84;--acp2:#3A62AC;--nuit:#0D1322;--clair:#F6F6F4;--encre:#121826;--gris:#8A92A3;--m:clamp(20px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--clair);color:var(--encre);font:400 17px/1.55 Sch,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acp2);outline-offset:3px}
+.cr{font-size:13px;font-weight:600;letter-spacing:.02em}
+
+.btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;font-weight:600;font-size:15px;background:var(--encre);color:#fff;border-radius:6px;transition:background .25s}
+.lien{display:inline-flex;align-items:center;gap:10px;padding:4px 0;font-weight:600;font-size:15px;color:inherit;border-bottom:1.5px solid currentColor;transition:opacity .25s}.lien:hover{opacity:.7}
+.lien i{display:grid;place-items:center;transition:transform .3s}.lien i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover i.d,.lien:hover i.d{transform:translateX(3px)}.lien:hover i:not(.d){transform:translate(2px,-2px)}
+.btn i{display:grid;place-items:center;transition:transform .3s}
+.btn i svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover i:not(.d){transform:translate(2px,-2px)}
+.btn.yt{background:#E0262E;color:#fff;gap:10px;height:44px;padding:0 18px}.btn.yt:hover{background:#C81E25}.btn.yt .yt-i{width:13px;height:13px;fill:#fff;stroke:none}.fin .info .btn.yt{font-size:14.5px;color:#fff;margin-top:2px}
+.btn.b{background:var(--acp)}.btn.b:hover{background:var(--acp2)}
+.btn.w{background:#fff;color:var(--encre)}.btn.w:hover{background:#E6EAF2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ancre{position:absolute;top:0;left:0;width:1px;height:1px}
+</style></head><body>
+
+<style>
+.top{position:fixed;z-index:50;top:0;left:0;right:0;padding:12px var(--m);display:flex;align-items:center;justify-content:space-between;pointer-events:none;transition:background .3s}
+.top.fond{background:rgba(246,246,244,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top.fond.sombre{background:rgba(13,19,34,.9);transition:background .3s}.top.fond.sombre.graph{background:rgba(17,18,22,.92)}
+.top.photo{background:linear-gradient(rgba(8,12,22,.55),rgba(8,12,22,0))}
+.top>*{pointer-events:auto}
+.lg{position:relative;display:block;height:40px}.logo{height:40px;display:block;transition:opacity .3s}.logo.b{position:absolute;left:0;top:0;opacity:0}
+.pil{display:flex;gap:30px;color:var(--encre);transition:color .3s}
+.pil a{font-size:14.5px;font-weight:500;padding:6px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}
+.pil a:hover,.pil a[aria-current]{border-bottom-color:currentColor}
+.burg{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative;color:inherit;z-index:3}
+.burg span{position:absolute;left:11px;right:11px;height:2px;background:currentColor;transition:transform .3s,top .3s}
+.burg span:first-child{top:17px}.burg span:last-child{top:25px}
+.burg[aria-expanded=true] span:first-child{top:21px;transform:rotate(45deg)}.burg[aria-expanded=true] span:last-child{top:21px;transform:rotate(-45deg)}
+.top .btn{height:42px;padding:0 16px}
+.top.sombre .pil{color:#fff}
+.top.sombre .logo.f{opacity:0}.top.sombre .logo.b{opacity:1}
+.top.sombre .btn{background:#fff;color:var(--encre)}
+.haut{position:fixed;z-index:50;right:var(--m);bottom:16px;width:48px;height:48px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:var(--acp);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
+.haut.vu{opacity:1;transform:none;pointer-events:auto}
+.haut svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<header class="top" id="top">
+ <a href="#ouv" class="lg"><img class="logo f" src="img/logo-fonce.png" alt="ACP, accueil"><img class="logo b" src="img/logo-blanc.png" alt=""></a>
+ <button class="burg" id="burg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+ <nav class="pil" id="menu" aria-label="Menu principal"><a href="#ecran">Réalisations</a><a href="#conseil">Conseil et formation</a><a href="#regielive">RégieLive</a><a href="#soutenir">Nous soutenir</a><a class="btn w mcta" href="#fin">Parler de votre événement<i class="d"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></nav>
+ <a class="btn b" href="#fin">Parler de votre événement<i class="d"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
 </header>
-<main id="contenu">
+<style>
+.prog{position:fixed;z-index:50;right:18px;top:50%;transform:translateY(-50%);width:2px;height:160px;background:rgba(138,146,163,.35)}
+.prog i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--acp2);transition:top .5s}
+.prog b{position:absolute;left:0;top:0;width:2px;background:var(--acp2);transition:height .5s}
+@media (max-width:900px){
+ .fin .info{grid-template-columns:1fr}.ouv .conf{margin-top:20px}
+ .coul .vue,.coul .pd,.coul .tt{width:100%}.prog{display:none}}
+</style>
+<div class="prog" aria-hidden="true"><b id="pgb"></b><i id="pgi"></i></div>
+<button class="haut" id="haut" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-<section class="hero l">
- <h1>Nous portons vos événements à l’écran.</h1>
- <div><p class="lead">ACP, l’Association Chrétienne de Production, accompagne les églises et les associations avant, pendant et après leurs événements : communication, diffusion en direct, films, formation.</p>
- <div class="cta"><a class="btn" href="#contact">Nous contacter</a><a class="btn alt" href="#regielive">Découvrir RégieLive</a></div></div>
-</section>
-<section class="l" aria-label="Ce que nous faisons"><div class="bandes"><a class="bd print" href="#services"><div class="diapo" aria-hidden="true"><img src="img/print-1.webp" alt="" loading="lazy" style="animation-delay:0s"><img src="img/print-2.webp" alt="" loading="lazy" style="animation-delay:5s"><img src="img/print-3.webp" alt="" loading="lazy" style="animation-delay:10s"><img src="img/print-4.webp" alt="" loading="lazy" style="animation-delay:15s"><img src="img/print-5.webp" alt="" loading="lazy" style="animation-delay:20s"><img src="img/print-6.webp" alt="" loading="lazy" style="animation-delay:25s"><img src="img/print-7.webp" alt="" loading="lazy" style="animation-delay:30s"><img src="img/print-8.webp" alt="" loading="lazy" style="animation-delay:35s"><img src="img/print-9.webp" alt="" loading="lazy" style="animation-delay:40s"><img src="img/print-10.webp" alt="" loading="lazy" style="animation-delay:45s"></div><span><b>Faire connaître</b><small>Affiches, programmes, visuels pour les réseaux.</small></span></a><a class="bd direct" href="#services"><video src="img/direct.mp4" poster="img/direct-photo.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span><b>Diffuser en direct</b><small>Cultes, conférences et concerts en streaming.</small></span></a><a class="bd videos" href="#services"><video src="img/videos.mp4" poster="img/montage.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span><b>Faire revivre</b><small>Films de vos événements, temps forts, extraits.</small></span></a><a class="bd formation" href="#services"><img src="img/conseil.webp" alt="" loading="lazy"><span><b>Former et accompagner</b><small>Vos bénévoles, votre matériel, votre installation.</small></span></a></div></section>
-
-<section class="sec l blanc" id="services">
- <h2>De la première affiche au replay.</h2>
- <p class="intro">Une équipe de bénévoles formés, avec son propre matériel, vous accompagne à chaque moment de votre événement, et tout au long de l’année.</p>
- <div class="fil">
-  <div class="fil-moment"><p class="fil-quand">Avant</p><div class="fil-corps"><h3>Préparer et faire connaître votre événement</h3><p>Nous établissons avec vous un plan de communication, puis nous créons l’affiche, la vidéo d’annonce et les visuels pour les réseaux sociaux : tout pour donner envie de venir.</p></div></div>
-  <div class="fil-moment fil-jour"><p class="fil-quand">Le jour J</p><div class="fil-corps"><h3>Diffuser en direct (streaming)</h3><p>Notre équipe arrive avec son propre matériel et s’occupe de tout, de l’installation à la diffusion sur Internet. Ainsi, ceux qui ne peuvent pas se déplacer suivent le culte ou la rencontre en direct, depuis chez eux.</p></div></div>
-  <div class="fil-moment"><p class="fil-quand">Après</p><div class="fil-corps"><h3>Faire revivre l’événement</h3><p>Nous réalisons un film court qui restitue l’ambiance et les temps forts, l’enregistrement complet des prédications et interventions, et des extraits pour les réseaux sociaux.</p></div></div>
+<style>
+.ouv{position:relative;background:var(--nuit);color:#fff}
+.ouv .pin{position:relative;height:100vh;overflow:hidden;display:flex;flex-direction:column;padding:74px var(--m) 22px;gap:18px}
+.ouv .ecr{position:relative;flex:1;min-height:0;background:#05070C;overflow:hidden}
+.ouv .ecr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.ouv .ecr>.on{clip-path:inset(0 0 0 0);z-index:1}.ouv .ecr>.out{clip-path:inset(0 0 0 0);z-index:0;transition:none}
+@media (prefers-reduced-motion:reduce){.ouv .ecr>*{transition:none}}
+.ouv .ecr .ss{background:#16213A}
+.ouv .ecr .ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4% 0;opacity:0;transition:opacity .8s}
+.ouv .ecr .ss img.on{opacity:1}
+.ouv .ecr .ss:not(.cs) img{object-position:50% 50%;padding:7% 0 4%}
+@media (max-width:900px){.ouv .ecr .ss:not(.cs) img{object-position:50% 50%}}
+.ouv .ecr .ss.cs{background:#05070C}.ouv .ecr .ss.cs img{object-fit:cover;padding:0}
+.ouv .ecr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,22,.9) 0%,rgba(8,12,22,.45) 30%,rgba(8,12,22,0) 55%),linear-gradient(180deg,rgba(8,12,22,.55) 0%,rgba(8,12,22,0) 16%);pointer-events:none;z-index:2}
+.ouv .ecr>.titre{position:absolute;z-index:3;inset:auto;right:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px);width:auto;height:auto;max-width:min(470px,38%);clip-path:none;text-align:right}
+.ouv h1{font-weight:800;font-size:clamp(28px,2.9vw,46px);line-height:1.02;letter-spacing:-.03em}
+.ouv .titre p{margin-top:12px;font-size:14.5px;line-height:1.5;color:#C9D0DC;margin-left:auto}
+.ouv .ecr>.rec{position:absolute;z-index:3;inset:auto;left:auto;right:clamp(20px,3vw,44px);top:58px;clip-path:none;width:auto;height:auto;display:flex;align-items:center;gap:8px;background:rgba(5,7,12,.72);color:#fff;font-size:12.5px;font-weight:600;padding:6px 10px;opacity:0;transition:opacity .4s}
+.ouv .ecr>.rec.vu{opacity:1}
+.ouv .rec i{width:8px;height:8px;border-radius:50%;background:#E5483B;animation:clig 1.4s infinite}
+@keyframes clig{50%{opacity:.25}}
+.ouv .ecr>.ui{clip-path:none;z-index:3;width:auto;height:auto;inset:auto}
+.ouv .seg{left:clamp(20px,3vw,44px)!important;right:calc(clamp(20px,3vw,44px) + 46px)!important;top:20px!important;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none}
+.pz{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(5,7,12,.45);color:#fff;cursor:pointer;transition:background .2s}
+.pz:hover{background:rgba(255,255,255,.18)}.pz:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pz svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.pz .i-l{display:none;stroke:none}.pz[aria-pressed=true] .i-p{display:none}.pz[aria-pressed=true] .i-l{display:block}
+.ouv .ecr>.pz{right:clamp(20px,3vw,44px)!important;top:14px!important;width:34px;height:34px}
+.ouv .seg li{cursor:pointer;padding-top:11px;position:relative;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.62);transition:color .3s}
+.ouv .seg li:hover{color:#fff}
+.ouv .seg li::before,.ouv .seg li i{content:"";position:absolute;left:0;top:0;height:3px;border-radius:2px}
+.ouv .seg li::before{right:0;background:rgba(255,255,255,.26)}
+.ouv .seg li i{width:0;background:#fff}
+.ouv .seg li.on{color:#fff}.ouv .seg li:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.ouv .chap{left:clamp(20px,3vw,44px)!important;bottom:clamp(20px,3vw,40px)!important;max-width:52%}
+.ouv .chap .nm{overflow:hidden;padding-bottom:.06em}
+.ouv .chap .nm b{display:block;font-size:clamp(52px,7vw,116px);font-weight:800;letter-spacing:-.045em;line-height:.95;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.ouv .chap .nm b.sort{transform:translateY(-110%)}.ouv .chap .nm b.entre{transform:translateY(110%);transition:none}
+.ouv .chap p{margin-top:12px;font-size:16px;line-height:1.5;color:#DDE2EA;max-width:30em;transition:opacity .3s}
+.ouv .chap p.sort{opacity:0}
+.pil .ext{font-size:.85em;opacity:.6}.pil .mcta{display:none}
+.ouv .conf{display:flex;align-items:center;flex-wrap:wrap;row-gap:6px;font-size:13.5px;color:#AEB6C4}
+.ouv .conf b{font-weight:600;color:#fff;margin-right:20px}
+.ouv .conf span{padding:0 15px;border-left:1px solid #2A3349}.ouv .conf b+span{border-left:0;padding-left:0}
+</style>
+<section class="ouv" id="ouv"><span class="ancre" id="services"></span>
+ <div class="pin">
+  <div class="ecr" id="e1">
+   <video class="on dir" data-src="vid/direct.mp4" data-m="vid/direct-m.mp4" poster="img/direct-poster.jpg" muted loop playsinline autoplay></video>
+   <video data-src="vid/films.mp4" data-m="vid/films-m.mp4" poster="img/films-poster.jpg" muted loop playsinline autoplay></video>
+   <div class="ss" data-auto="4500" data-ch><img loading="lazy" decoding="async" class="on" src="img/aff-asi.webp" alt="Affiche Convention ASI France Belgique 2025"><img loading="lazy" decoding="async" src="img/gus-affiche.webp" alt="Affiche Get Up and Shine"><img loading="lazy" decoding="async" src="img/aff-gus2.webp" alt="Affiche Get Up and Shine, saison 2"><img loading="lazy" decoding="async" src="img/aff-christ.webp" alt="Affiche Christ pendu au bois"><img loading="lazy" decoding="async" src="img/temps-affiche.webp" alt="Affiche Il est temps de se tourner vers Jésus"></div>
+   <div class="ss cs" data-auto="3800" data-ch><img loading="lazy" decoding="async" class="on" src="img/co-regie-lognes.webp" alt="La régie, pendant un culte en direct"><img loading="lazy" decoding="async" src="img/co-dreux-install.webp" alt="Installation de la salle, à Dreux"><img loading="lazy" decoding="async" src="img/coul-tshirt.webp" alt="À la caméra, pendant la louange"><img loading="lazy" decoding="async" src="img/co-son.webp" alt="Le son de la salle, à la table de mixage"><img loading="lazy" decoding="async" src="img/co-dreux-scene.webp" alt="La scène prête, avant l’ouverture des portes"><img loading="lazy" decoding="async" src="img/co-regie-culte.webp" alt="En régie, pendant un culte"><img loading="lazy" decoding="async" src="img/co-tournage-camera.webp" alt="Tournage d’un film, en appartement"><img loading="lazy" decoding="async" src="img/co-regie-creteil.webp" alt="En régie, à Créteil"></div>
+   <button class="ui pz" id="hpz" aria-label="Mettre en pause" aria-pressed="false"><svg class="i-p" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="i-l" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+   <ol class="ui seg" id="mt"><li class="on"><i></i>Direct</li><li><i></i>Vidéo</li><li><i></i>Affiche</li><li><i></i>En coulisse</li></ol>
+   <div class="ui chap"><div class="nm"><b id="chn">Direct</b></div><p id="chd">Caméras, son et diffusion du culte ou de la rencontre sur Internet.</p></div>
+   <span class="rec vu" id="rec"><i></i>En direct</span>
+   <div class="titre"><h1>Vos événements,<br>à l’écran.</h1><p>ACP, l’Association Chrétienne de Production. Ceux qui ne peuvent pas venir sont là quand même : nos bénévoles filment, diffusent et racontent la vie des églises.</p></div>
+  </div>
+  <div class="conf"><b>Ils nous ont fait confiance</b><span>Églises adventistes de Lognes, Créteil et Drancy</span><span>Fédération des Églises adventistes du Nord de la France</span><span>ASI France Belgique</span><span>AdventLife Média</span><span>Festival du film chrétien</span></div>
  </div>
- <div class="annee"><p class="fil-quand">Toute l’année</p>
-  <div class="annee-l">
-   <div><h3>Former vos équipes</h3><p>Nous formons vos bénévoles à l’image, à la diffusion en direct et à RégieLive, sur votre propre matériel.</p></div>
-   <div><h3>Vous accompagner</h3><p>Nous venons voir votre lieu, écoutons vos besoins et votre budget, puis vous aidons à choisir, installer et régler le matériel, avec un audit complet si besoin. Nous restons à vos côtés jusqu’à la première diffusion.</p></div>
-   <div><h3>RégieLive</h3><p>Nous l’avons créé pour conduire tout le culte depuis un seul poste : chants, versets, vidéos et présentations, sur les écrans de la salle comme dans le direct. Il écoute même la prédication pour proposer les versets cités. <a href="#regielive">Découvrir RégieLive</a></p></div>
+</section>
+
+
+
+
+<style>
+.ecran{position:relative;background:var(--nuit);color:#fff}
+.ecran .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,2.8fr) minmax(0,9.2fr);align-items:center;gap:36px;padding:84px var(--m) 40px}
+.ecran .liste h2{font-size:clamp(32px,3.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:.95;margin:6px 0 4px}
+.ecran .tv{max-height:calc(100vh - 210px)}
+.ecran .salle{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 64% 46%,rgba(58,98,172,.32),transparent 70%),linear-gradient(180deg,#0D1322 0%,#0B101C 100%);pointer-events:none}
+.ecran .liste{position:relative;z-index:2}
+.ecran .liste .cr{color:var(--gris)}
+.ecran ol{list-style:none;margin-top:18px;border-top:1px solid #2A3349}
+.ecran li{font-size:clamp(15px,1.15vw,18px);font-weight:600;letter-spacing:-.01em;line-height:1.25;padding:8px 0;border-bottom:1px solid #1E2638;color:#98A1B3;white-space:nowrap;transition:color .35s,transform .35s;cursor:pointer}
+.ecran li{position:relative}.ecran li.on{color:#fff}.ecran li:hover{color:#fff}.ecran li:focus-visible{outline:2px solid #fff;outline-offset:3px}.ecran li>i{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#fff}.ecran li::before{content:"";position:absolute;left:-16px;top:22%;bottom:22%;width:3px;background:#fff;transform:scaleY(0);transition:transform .35s}.ecran li.on::before{transform:scaleY(1)}
+.ecran .rbas{margin-top:24px;display:flex;align-items:center;gap:14px}.ecran .cpt{font-size:13px;color:var(--gris)}
+.ecran .scene{position:relative;z-index:2}
+.ecran .tv{position:relative;aspect-ratio:16/9;background:#05070C;box-shadow:0 50px 90px rgba(0,0,0,.55),0 0 120px rgba(58,98,172,.25);overflow:hidden}
+.ecran .tv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.ecran .tv img.af{object-fit:contain;background:var(--fd,#22314F)}
+.ecran .tv img.on{opacity:1}
+.ecran .tv .lire{position:absolute;z-index:3;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 40px rgba(0,0,0,.4);transition:transform .25s}
+.ecran .tv .lire svg{width:30px;height:30px;fill:var(--encre);margin-left:5px}
+.ecran .tv:hover .lire{transform:scale(1.08)}
+.ecran .pied{position:absolute;left:0;right:0;top:calc(100% + 16px);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ecran .pied p{font-size:15px;color:#C4CBD8}
+.ecran .pied p b{display:block;color:#fff;font-size:17px}
+.ecran-h{height:auto}.ecran-h .pin{position:relative;height:100vh}
+</style>
+<section class="ecran ecran-h" id="ecran"><span class="ancre" id="realisations"></span>
+ <div class="pin">
+  <div class="salle"></div>
+  <div class="liste">
+   <span class="cr">Sur YouTube</span><h2>Réalisations</h2>
+   <ol id="lst"></ol>
+   <div class="rbas"><div class="cpt cr" id="cpt">1 / 5</div><button class="pz" id="rpz" aria-label="Mettre en pause" aria-pressed="false"><svg class="i-p" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="i-l" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></div>
+  </div>
+  <div class="scene"><div class="tv" id="tv"></div>
+   <div class="pied"><p id="pd"></p><a class="btn yt" id="yt" href="#" target="_blank" rel="noopener"><svg class="yt-i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Regarder sur YouTube</a></div>
   </div>
  </div>
 </section>
 
-<section class="sec l" id="realisations">
- <h2>En action.</h2>
- <p class="intro">Nous assurons l’ensemble de la chaîne de production. Quelques réalisations :</p>
- <div class="yta">
-  <a class="vcard" href="https://www.youtube.com/watch?v=nbP82Gg2RRs&amp;list=PLLwykyAzoQJM_ZasWhszNxsg_zGFZdQL4" target="_blank" rel="noopener"><img src="img/hmc.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="txt"><span class="tag">Concerts</span><span class="tag">Son · Image · Direct</span><h3>HMC — Heure Musicale de Créteil</h3><p>Son, image et diffusion des concerts de louange.</p></span></a>
-  <div class="side">
-   <a class="vcard" href="https://www.youtube.com/playlist?list=PLJXHyFn4zP2V0GLiK73MnV6hnrPxbQt6s" target="_blank" rel="noopener"><img src="img/conference.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="txt"><span class="tag">Conférences</span><h3>Get Up and Shine 2</h3></span></a>
-   <div class="chaine"><div><b>Notre chaîne YouTube</b><p>Cultes, concerts et conférences en direct, et toutes nos réalisations.</p></div><a class="btnyt" href="https://www.youtube.com/channel/UCSpr7Q7mBJWaFpqFQJfIE9g" target="_blank" rel="noopener"><i aria-hidden="true"></i>Voir la chaîne</a></div>
-  </div>
+
+
+<style>
+.cf{background:var(--nuit);color:#fff;padding:90px var(--m);border-top:1px solid #1E2638}
+.cf .tt{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.cf h2{font-size:clamp(32px,3.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.cf .tt .cr{color:#AEB6C4}
+.cf .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.cf .b{border-top:1px solid #2A3349;padding-top:16px}
+.cf h3{font-size:clamp(22px,1.9vw,30px);font-weight:800;letter-spacing:-.025em}
+.cf .b>p{margin:8px 0 18px;color:#C4CBD8;font-size:16px;max-width:34em}
+.cf .cadre{position:relative}
+.cf .vue{position:relative;aspect-ratio:16/10;background:#05070C;overflow:hidden}
+.cf .vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.cf .vue img.on{opacity:1}
+.cf .plan{position:absolute;right:16px;bottom:16px;width:38%;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cf .plan .im{position:relative;aspect-ratio:4/3}
+.cf .plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px;opacity:0;transition:opacity .8s}
+.cf .plan img.on{opacity:1}
+.cf .plan p{font-size:12px;font-weight:600;color:#3A4254;padding:6px 10px 8px;border-top:1px solid #E3E6EC;min-height:2.4em}
+.cf .lg2,.cf .b>p.lg2{margin:10px 0 0;font-size:14px;color:#AEB6C4;min-height:1.4em}
+@media (min-width:901px){.cf .b>p:not(.lg2){min-height:4.5em}}
+@media (max-width:900px){.cf .g{grid-template-columns:1fr}}
+</style>
+<section class="cf" id="conseil">
+ <div class="tt"><h2>Conseil<br>et formation</h2><span class="cr">Pour les églises qui veulent s’équiper</span></div>
+ <div class="g">
+  <div class="b"><h3>Nous concevons votre installation</h3><p>Visite du lieu, plan de la salle et de la régie, schéma de câblage, choix du matériel selon votre budget : nous dessinons l’installation avant de la monter avec vous.</p>
+   <div class="cadre"><div class="vue" data-cf><img loading="lazy" decoding="async" class="on" src="img/co-dreux-install.webp" alt="Installation de la salle, à Dreux" data-l="Installation de la salle, à Dreux"><img loading="lazy" decoding="async" src="img/co-dreux-scene.webp" alt="La scène prête, avant l’ouverture des portes" data-l="La scène prête, avant l’ouverture des portes"><img loading="lazy" decoding="async" src="img/co-regie-creteil.webp" alt="En régie, à Créteil" data-l="En régie, à Créteil"><img loading="lazy" decoding="async" src="img/co-son.webp" alt="Le son de la salle, à la table de mixage" data-l="Le son de la salle, à la table de mixage"></div><p class="lg2"></p></div></div>
+  <div class="b"><h3>Nous formons vos bénévoles</h3><p>Image, son, réalisation, diffusion en direct et RégieLive : des formations sur votre propre matériel, avec nos supports.</p>
+   <div class="vue n" data-cf><img loading="lazy" decoding="async" class="on" src="img/expo-1.webp" alt="Formation : l’exposition vidéo" data-l="Support de formation : l’exposition vidéo"><img loading="lazy" decoding="async" src="img/expo-2.webp" alt="Le triangle d’exposition" data-l="Le triangle d’exposition"><img loading="lazy" decoding="async" src="img/expo-3.webp" alt="Ouverture et diaphragme" data-l="Ouverture et diaphragme"><img loading="lazy" decoding="async" src="img/expo-4.webp" alt="Formation" data-l="Support de formation"></div><p class="lg2"></p></div>
  </div>
 </section>
 
-<section class="sec l rl" id="regielive">
- <div><span class="marque">Régie<b>Live</b></span><h2>Notre logiciel pour la régie du culte.</h2>
- <p>RégieLive conduit tout le culte depuis un seul poste : chants, versets, vidéos et présentations, sur les écrans de la salle, dans le direct et pour les chanteurs. Il écoute la prédication pour proposer les versets cités et se pilote même depuis un téléphone. En français, pensé pour les bénévoles : il est né de notre expérience du terrain.</p>
- <a class="btn" href="https://regielive.github.io" target="_blank" rel="noopener">Découvrir RégieLive</a></div>
- <div class="ecr" aria-hidden="true"><div>L’Éternel est mon berger : je ne manquerai de rien.</div><small>À l’écran</small></div>
-</section>
-
-<section class="sec l">
- <h2>Travaillons ensemble.</h2>
- <div class="deux avec-photo">
-  <figure class="equipe"><img src="img/equipe.webp" alt="Un cadreur d’ACP pendant un culte" loading="lazy"></figure>
-  <div class="boite" id="soutenir"><h3>Nous soutenir</h3><p>ACP est une association. Vos dons financent le matériel, la formation des bénévoles et le développement de RégieLive.</p><a class="btn" href="https://www.helloasso.com/associations/acp-association-chretienne-de-production/formulaires/1" target="_blank" rel="noopener">Faire un don avec HelloAsso</a></div>
-  <div class="boite" id="contact"><h3>Nous contacter</h3><p>Un événement à préparer ou à diffuser, une formation, un conseil pour votre matériel, une question sur RégieLive ? Écrivez-nous, nous répondons rapidement.</p><a class="btn alt" href="mailto:acproduction.asso@gmail.com">acproduction.asso@gmail.com</a>
-   <div class="reseaux"><a href="https://www.youtube.com/channel/UCSpr7Q7mBJWaFpqFQJfIE9g" target="_blank" rel="noopener">YouTube</a></div></div>
+<style>
+.etapes{background:var(--acp);color:#fff;padding:110px var(--m) 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.etapes .tt{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:36px}
+.etapes h2{font-size:clamp(32px,3.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.etapes .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.etapes .s{border-top:1px solid rgba(255,255,255,.7);padding:22px 0 0;display:flex;flex-direction:column}
+.etapes .tt .int{font-size:17px;color:#DCE3F1;max-width:30em}
+.etapes .s .n{color:#fff!important;font-size:clamp(44px,5vw,84px);white-space:nowrap;font-weight:800;letter-spacing:-.06em;line-height:.8;color:var(--acp)}
+.etapes .s h3{margin-top:30px;line-height:1.2;font-size:clamp(20px,1.7vw,26px);font-weight:800;letter-spacing:-.02em}
+.etapes .s p{margin-top:10px;color:#D5DDEE;font-size:16.5px;max-width:30em}
+</style>
+<section class="etapes" id="etapes">
+ <div class="tt"><h2>De la première affiche<br>au replay.</h2><p class="int">Une équipe de bénévoles formés, avec son propre matériel, vous accompagne à chaque moment de votre événement, et tout au long de l’année.</p></div>
+ <div class="g">
+  <div class="s"><span class="n">Avant</span><h3>Préparer et faire connaître votre événement</h3><p>Nous établissons avec vous un plan de communication, puis nous créons l’affiche, la vidéo d’annonce et les visuels pour les réseaux sociaux : tout pour donner envie de venir.</p></div>
+  <div class="s"><span class="n">Le jour J</span><h3>Diffuser en direct (streaming)</h3><p>Notre équipe arrive avec son propre matériel et s’occupe de tout, de l’installation à la diffusion sur Internet. Ainsi, ceux qui ne peuvent pas se déplacer suivent le culte ou la rencontre en direct, depuis chez eux.</p></div>
+  <div class="s"><span class="n">Après</span><h3>Faire revivre l’événement</h3><p>Nous réalisons un film court qui restitue l’ambiance et les temps forts, l’enregistrement complet des prédications et interventions, et des extraits pour les réseaux sociaux.</p></div>
  </div>
 </section>
 
-</main>
-<footer class="l"><span>© 2026 ACP — Association Chrétienne de Production</span><nav aria-label="Pied de page"><a href="https://regielive.github.io" target="_blank" rel="noopener">RégieLive</a><a href="https://www.helloasso.com/associations/acp-association-chretienne-de-production/formulaires/1" target="_blank" rel="noopener">Faire un don</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav></footer>
-<script src="assets/theme.js"></script>
-<script src='assets/accueil.js'></script>
+<style>
+.fin{position:relative;background:var(--nuit);color:#fff;padding:120px var(--m) 30px;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.rl{background:var(--nuit);color:#fff;padding:110px var(--m) 80px;min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;border-top:1px solid #1E2638}
+.rl .cr{color:#AEB6C4;font-size:14px}
+.rl h2{margin-top:6px;font-size:clamp(36px,4.2vw,64px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.rl .int{margin-top:16px;font-size:17px;color:#D5DBE6;max-width:32em}
+.rl dl{margin:26px 0 20px;border-top:1px solid #2A3349}
+.rl dl>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid #1E2638}
+.rl dt{font-weight:800;font-size:16px}.rl dd{color:#AEB6C4;font-size:15px}
+.rl .nb{color:#D5DBE6;font-size:15.5px;margin-bottom:26px;max-width:32em}
+.rl figure{margin:0}.rl figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 100px rgba(58,98,172,.18)}
+.rl figcaption{margin-top:10px;font-size:14px;color:#AEB6C4}
+.sout{background:var(--clair);color:var(--encre);padding:110px var(--m) 80px;min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.sout h2{font-size:clamp(36px,4.2vw,64px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.sout .int{margin-top:16px;font-size:17px;color:#3A4254;max-width:30em}
+.sout dl{margin:30px 0 34px;border-top:1px solid var(--encre)}
+.sout dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid #D6D9E0}
+.sout dt{font-weight:800;font-size:17px;letter-spacing:-.01em}.sout dd{color:#4A5264;font-size:15.5px}
+.sout figure{margin:0}.sout figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.sout figcaption{margin-top:10px;font-size:14px;color:#5E6676}
+.fin h2{position:relative;z-index:2;font-size:clamp(44px,6.2vw,96px);font-weight:800;letter-spacing:-.055em;line-height:.86}
+.fin .ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:end}.fin .ft p{max-width:30em;color:#C9D0DC;font-size:17px}
+.fin .duo{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.fin .c{border-top:2px solid #fff;padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:24px}
+.fin .c.s{border-top-color:#4F74B8;scroll-margin-top:90px}
+.fin .c h3{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.025em}.fin .c>div{display:flex;flex-direction:column;align-items:flex-start}.fin .c p{flex:1;margin:8px 0 20px;color:#AEB6C4;font-size:15.5px}
+.fin .c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.fin .c small{display:block;margin-top:12px;font-size:13.5px;color:#7F889A}
+.ecrire{position:relative;display:inline-flex;align-items:center;gap:12px;height:48px;font-size:20px;font-weight:800;letter-spacing:-.01em;color:#fff;padding:6px 0;transition:transform .15s}
+.ecrire::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.ecrire:hover::after,.ecrire:focus-visible::after{transform:scaleX(1)}
+.ecrire i{display:grid;place-items:center;transition:transform .35s cubic-bezier(.4,0,.2,1)}.ecrire i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ecrire:hover i,.ecrire:focus-visible i{transform:translateX(6px)}
+.ecrire:active{transform:scale(.96)}.ecrire:active i{transform:translateX(12px)}
+.ecrire:focus-visible{outline:none}
+.fin .act{position:relative;z-index:2;margin-top:44px;display:flex;justify-content:flex-start;align-items:center;gap:36px;flex-wrap:wrap}
+.fin .mail{position:relative;z-index:2;margin-top:22px;color:#AEB6C4;font-size:15px}
+.fin .vol{position:absolute;z-index:1;width:clamp(100px,10vw,160px);box-shadow:0 30px 60px rgba(0,0,0,.5);will-change:transform}
+.fin .info{position:relative;z-index:2;margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:1px solid #222B40;padding-top:22px;align-items:start}
+.fin .info .adr{margin-top:6px;color:#AEB6C4;font-size:15px;line-height:1.5}
+.fin .info span{display:block;font-size:12.5px;font-weight:600;color:#7F889A;margin-bottom:8px}
+.fin .info p,.fin .info a{font-size:15.5px;color:#E4E8F0}
+.fin .pied{position:relative;z-index:2;margin-top:50px;margin-bottom:28px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#7F889A;border-top:1px solid #222B40;padding-top:18px}
+.fin .pied nav{display:flex;gap:22px;padding-right:72px}
+
+/* nuances : Conseil en clair, RégieLive aux couleurs du logiciel */
+.cf{background:var(--clair);color:var(--encre);border-top:0}
+.cf .tt .cr{color:#5E6676}
+.cf .b{border-top-color:var(--encre)}
+.cf .b>p{color:#4A5264}
+.cf .lg2,.cf .b>p.lg2{color:#5E6676}
+.rl{background:#111216;border-top:0}
+.rl .cr{color:#E8A93B}
+.rl h2 .or{color:#E8A93B}
+.rl .int,.rl .nb{color:#D9DBE0}
+.rl dl{border-top-color:#2A2C33}.rl dl>div{border-bottom-color:#1F2126}
+.rl dd{color:#A7ABB4}
+.rl .btn.w{background:#E8A93B;color:#111216}.rl .btn.w:hover{background:#F2BC5A}
+.rl figure img{box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 110px rgba(232,169,59,.12)}
+.rl figcaption{color:#A7ABB4}
+</style>
+<section class="rl" id="regielive">
+ <div class="col">
+  <span class="cr">Notre logiciel pour la régie du culte</span><h2>Régie<span class="or">Live</span></h2>
+  <p class="int">RégieLive conduit tout le culte depuis un seul poste : chants, versets, vidéos et présentations, sur les écrans de la salle, dans le direct et pour les chanteurs.</p>
+  <dl><div><dt>Il écoute</dt><dd>Il suit la prédication et propose les versets cités : rien ne part à l’écran sans un clic de l’opérateur.</dd></div><div><dt>Le son</dt><dd>Le niveau des vidéos et de la musique s’égalise tout seul, et le son part jusqu’aux télévisions de la salle.</dd></div><div><dt>En équipe</dt><dd>Chants, Bible et chat du direct sur plusieurs ordinateurs, et la régie se pilote même depuis un téléphone.</dd></div><div><dt>Le culte</dt><dd>Le temps de parole au pupitre et les commentaires du direct à l’écran, en un clic.</dd></div></dl>
+  <p class="nb">En français, pensé pour les bénévoles : il est né de notre expérience du terrain.</p>
+  <a class="btn w" href="https://regielive.github.io/" target="_blank" rel="noopener">Découvrir RégieLive<i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a>
+ </div>
+ <figure><img loading="lazy" decoding="async" src="img/regielive.webp" alt="L’écran de RégieLive pendant un culte : la projection et le chemin de fer"><figcaption>RégieLive pendant un culte : la projection et le chemin de fer</figcaption></figure>
+</section>
+<section class="fin" id="fin"><span class="ancre" id="contact"></span>
+ <div class="ft"><h2>Travaillons<br>ensemble.</h2><p>Une équipe de bénévoles formés, au service des églises. Parlez-nous de votre événement, ou aidez-nous à en accompagner d’autres.</p></div>
+ <div class="duo">
+  <div class="c"><div><h3>Nous contacter</h3><p>Un événement à préparer ou à diffuser, une formation, un conseil pour votre matériel, une question sur RégieLive ? Écrivez-nous, nous vous répondons.</p><a class="ecrire" href="mailto:acproduction.asso@gmail.com?subject=Demande%20pour%20un%20%C3%A9v%C3%A9nement&body=Bonjour%2C%0A%0A%C3%89glise%20ou%20organisme%20%3A%20%0AType%20d%E2%80%99%C3%A9v%C3%A9nement%20(culte%2C%20conf%C3%A9rence%2C%20concert%E2%80%A6)%20%3A%20%0ADate%20et%20lieu%20%3A%20%0ACe%20dont%20vous%20avez%20besoin%20(direct%2C%20vid%C3%A9o%2C%20affiche%2C%20conseil%2C%20formation)%20%3A%20%0A%0AMerci%20!">Écrire à ACP<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><img loading="lazy" decoding="async" src="img/co-regie-lognes.webp" alt="La régie, pendant un culte en direct"></div>
+  <div class="c s" id="soutenir"><div><h3>Nous soutenir</h3><p>ACP est une association. Vos dons financent le matériel, la formation des bénévoles et le développement de RégieLive.</p><a class="btn b" href="https://www.helloasso.com/associations/acp-association-chretienne-de-production" target="_blank" rel="noopener">Faire un don avec HelloAsso<i><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></i></a></div><img loading="lazy" decoding="async" src="img/soutien-materiel.webp" alt="Caméra et accessoires de tournage"></div>
+ </div>
+  <div class="info"><div><span>Écrire</span><a href="mailto:acproduction.asso@gmail.com">acproduction.asso@gmail.com</a><p class="adr">114 boulevard Stalingrad<br>94500 Champigny-sur-Marne</p></div><div><span>Suivre</span><a class="btn yt" href="https://www.youtube.com/channel/UCSpr7Q7mBJWaFpqFQJfIE9g" target="_blank" rel="noopener"><svg class="yt-i" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Voir la chaîne YouTube</a></div></div>
+ <div class="pied"><span>© 2026 ACP, Association Chrétienne de Production</span><nav><a href="https://regielive.github.io" target="_blank" rel="noopener">RégieLive</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav></div>
+</section>
+
+<style>
+@media (max-width:900px){
+ .top{color:var(--encre)}.top.sombre{color:#fff}.burg{display:block;order:3;margin-left:6px}.top>.btn{display:none}
+ .pil{display:flex;position:fixed;inset:0;z-index:2;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--m);background:var(--nuit);color:#fff!important;opacity:0;pointer-events:none;transition:opacity .3s}
+ .pil a{font-size:30px;font-weight:800;letter-spacing:-.02em;padding:8px 0;border:0}.pil a.mcta{display:inline-flex;font-size:16px;font-weight:600;letter-spacing:0;padding:0 20px;margin-top:26px;align-self:flex-start}
+ .lg,.burg{position:relative;z-index:3}.menu-ouvert .pil{opacity:1;pointer-events:auto}.menu-ouvert{color:#fff!important}.menu-ouvert .logo.f{opacity:0}.menu-ouvert .logo.b{opacity:1} .met .tt,.etapes .tt,.cf .tt{flex-direction:column;align-items:flex-start;gap:14px}.top .btn{height:40px;font-size:13.5px;padding-left:14px}.top .btn i{width:30px;height:30px}
+ .ouv{height:auto}.ouv .pin{position:relative;height:auto;padding:84px var(--m) 40px}
+ .ouv .ecr{flex:none;aspect-ratio:4/5}.ouv .ecr>.titre{max-width:none;left:20px;right:20px;top:56px;bottom:auto;text-align:left}.ouv .titre p{display:none}.ouv .chap{max-width:none;right:20px}.ouv .chap .nm b{font-size:46px}.ouv .ecr>.rec{display:none}.ouv .seg li{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:clip}.ouv .seg{gap:8px}.ouv .ecr>.titre{top:66px}.ouv .conf{flex-direction:column;align-items:flex-start;row-gap:4px}.ouv .conf span{border:0;padding:0}.ouv .conf b{margin:0 0 4px}
+ .ouv .ecr::after{background:linear-gradient(0deg,rgba(8,12,22,.88) 0%,rgba(8,12,22,.2) 60%,rgba(8,12,22,0) 100%)}
+ .ouv .ecr::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,12,22,.8) 0%,rgba(8,12,22,0) 40%);pointer-events:none}
+ .ecran-h{height:auto}.ecran .pin{position:relative;height:auto;grid-template-columns:1fr;padding:80px var(--m)}
+ .ecran .tv{transform:none}.ecran .pied{position:relative;top:auto;transform:none;margin-top:18px;flex-direction:column;align-items:flex-start}
+ .etapes{min-height:0}.etapes .g{grid-template-columns:1fr}.etapes .s{min-height:0}.etapes .s h3{margin-top:30px}
+ .fin .ft{grid-template-columns:1fr;gap:16px}.fin .info{grid-template-columns:1fr}.fin .duo{grid-template-columns:1fr;gap:40px}.fin .c{grid-template-columns:1fr}
+ .rl{padding-top:80px;padding-bottom:70px}.fin{padding-top:80px}
+ .rl,.sout{min-height:0;grid-template-columns:1fr;gap:34px}.rl dl>div{grid-template-columns:1fr;gap:4px}.sout dl>div{grid-template-columns:1fr;gap:4px}.cf .plan{width:46%;right:10px;bottom:10px}
+ .fin{min-height:0;display:block}.fin .vol{display:none}.fin .pied{flex-direction:column}.fin .info{grid-template-columns:1fr;gap:22px}.fin .pied nav{padding-right:0;flex-wrap:wrap;white-space:nowrap}
+}
+</style>
+
+<script>
+{const leger=matchMedia("(max-width:900px)").matches||(navigator.connection&&navigator.connection.saveData);document.querySelectorAll("video[data-src]").forEach(v=>{v.src=leger?v.dataset.m:v.dataset.src})}
+{
+const R=[
+ {t:'Révélation : présenter le message prophétique aujourd’hui',c:'Révélation',e:'AdventLife Média',f:'Série de conférences en direct',y:'tei3t_yTWA0',l:'PLIOlEF7ZvZYruUjhCskOGIcE3-4evdUj5'},
+ {t:'Last Chance, Dernière chance à saisir',c:'Last Chance',e:'Église adventiste de Drancy',f:'Série de conférences en direct',y:'sfEStpFIQDc',l:'PLSwxaQs-PlclpNKSHik0b415XEYWexrgZ'},
+ {t:'Convention ASI France Belgique 2025',c:'Convention ASI 2025',e:'ASI France Belgique, avec le pasteur Justin Kim',f:'Convention en direct',y:'asi',v:'hmyFUXNJC7w',l:''},
+ {t:'Get Up and Shine, saison 2 : Il t’appelle',c:'Get Up and Shine, saison 2',e:'Église adventiste de Lognes',f:'Série de conférences en direct',y:'kAF-krhH1B4',l:'PLJXHyFn4zP2V0GLiK73MnV6hnrPxbQt6s'},
+ {t:'Get Up and Shine, Lève-toi et brille',c:'Get Up and Shine',e:'Église adventiste de Lognes',f:'Série de conférences en direct',y:'1gPGerc4lzQ',l:'PLJXHyFn4zP2WfYsoadsSMav-LZCNkS0ny'},
+ {t:'HMC 9, avec Mirella',c:'HMC 9',e:'Église adventiste de Créteil',f:'Concert en direct',y:'nbP82Gg2RRs',l:'PLLwykyAzoQJM_ZasWhszNxsg_zGFZdQL4'},
+ {t:'HMC 8, avec le Chœur liturgique d’Évry',c:'HMC 8',e:'Église adventiste de Créteil',f:'Concert en direct',y:'hmc8',l:'PLLwykyAzoQJM_ZasWhszNxsg_zGFZdQL4'},
+ {t:'Tu es avec moi',c:'Tu es avec moi',e:'Sarah Mogade',f:'Clip',y:'PJnx3S_CW8Q',l:''},
+ {t:'Festival du film chrétien',c:'Festival du film chrétien',e:'FesT, 2019',f:'Captation de l’événement',y:'fest',l:'',sans:1}
+];
+R.forEach(r=>{r.im=['yt-'+r.y];r.u=r.sans?'':r.y==='hmc8'?'https://www.youtube.com/playlist?list='+r.l:'https://www.youtube.com/watch?v='+(r.v||r.y)+(r.l?'&list='+r.l:'')});
+const lst=document.getElementById('lst'),tv=document.getElementById('tv'),pd=document.getElementById('pd'),cpt=document.getElementById('cpt');
+lst.innerHTML=R.map((r,i)=>'<li data-i="'+i+'" tabindex="0" role="button">'+r.c+'<i></i></li>').join('');
+tv.innerHTML='<a class="lire" id="lire" target="_blank" rel="noopener" aria-label="Lire sur YouTube"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></a>'+R.map((r,i)=>'<img loading="lazy" decoding="async" data-i="'+i+'" src="img/'+r.im[0]+'.webp" alt="'+r.t+'">').join('');
+let act=-1;
+const montre=i=>{if(i===act)return;act=i;[...lst.children].forEach((l,k)=>l.classList.toggle('on',k===i));[...tv.querySelectorAll('img')].forEach((m,k)=>m.classList.toggle('on',k===i));document.getElementById('lire').href=R[i].u;
+ const yb=document.getElementById('yt'),lb=document.getElementById('lire');yb.style.visibility=lb.style.visibility=R[i].u?'visible':'hidden';yb.href=R[i].u||'#';pd.innerHTML='<b></b><span></span>';pd.firstChild.textContent=R[i].t;pd.lastChild.textContent=R[i].e+', '+R[i].f.toLowerCase();cpt.textContent=(i+1)+' / '+R.length};
+montre(0);
+/* sur l'écran, chaque réalisation passe de sa 1re à sa 2e image */
+let alt=0;setInterval(()=>{const r=R[act];if(!r||r.im.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;alt^=1;const m=tv.children[act];m.style.opacity=0;setTimeout(()=>{m.src='img/'+r.im[alt]+'.webp';m.style.opacity=''},350)},3800);
+
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const large=()=>matchMedia('(min-width: 901px)').matches;
+const $=id=>document.getElementById(id);
+const ouv=$('ouv'),e1=$('e1'),ecr=$('ecran'),top=$('top'),haut=$('haut'),mt=[...$('mt').children],md=[...e1.children].filter(x=>x.id!=='rec'&&!x.classList.contains('titre')&&!x.classList.contains('ui')),rec=$('rec');
+const CH=[['Direct','Caméras, son et diffusion du culte ou de la rencontre sur Internet.'],['Vidéo','Temps forts, prédications complètes, clips et extraits pour les réseaux.'],['Affiche','Plan de communication, affiche, programme et visuels.'],['En coulisse','Installation, régie, son, tournages en salle et en plein air.']],chn=$('chn'),chd=$('chd');
+let mAct=-1,chT,t0=0,dur=1,ssT,hPause=0,sk=-1,lt=performance.now();const sg=mt.map(l=>l.querySelector('i'));
+const metier=(i,force)=>{if(i===mAct&&!force)return;const av=mAct;mAct=i;demarre(i);
+ mt.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('vu',k<i)});
+ md.forEach((m,k)=>{m.classList.remove('out');if(k===av){m.classList.remove('on');m.classList.add('out')}else if(k!==i)m.classList.remove('on')});md[i].classList.add('on');
+ rec.classList.toggle('vu',i===0);
+ if(av<0){chn.textContent=CH[i][0];chd.textContent=CH[i][1];return}
+ if(av===i)return;clearTimeout(chT);chn.classList.remove('entre');chn.classList.add('sort');chd.classList.add('sort');
+ chT=setTimeout(()=>{chn.classList.remove('sort');chn.classList.add('entre');chn.textContent=CH[i][0];chd.textContent=CH[i][1];void chn.offsetWidth;chn.classList.remove('entre');chd.classList.remove('sort')},calme?0:380)};metier(0);
+function demarre(i){md.forEach((m,k)=>{if(m.tagName==='VIDEO'&&k!==i)m.pause()});const m=md[i];t0=performance.now();sk=-1;
+ if(m.tagName==='VIDEO'){m.loop=false;m.currentTime=0;if(!hPause){const p=m.play();if(p)p.catch(()=>{})}dur=(m.duration||12)*1000}
+ else{dur=m.children.length*(+m.dataset.auto);pose(m,0)}}
+function pose(m,k){if(k===sk)return;sk=k;const im=[...m.children];im.forEach((x,j)=>x.classList.toggle('on',j===k));if(m.classList.contains('cs')&&!calme){kb(im[k],k,+m.dataset.auto);if(hPause&&im[k]._kb)im[k]._kb.pause()}}
+const KBO=['30% 40%','70% 35%','50% 60%','25% 65%','75% 60%'];function kb(el,k,d){el.style.transformOrigin=KBO[k%KBO.length];if(el._kb)el._kb.cancel();el._kb=el.animate([{transform:'scale(1)'},{transform:'scale(1.12)'}],{duration:d+1200,easing:'linear',fill:'forwards'})}
+md.forEach((m,k)=>{if(m.tagName==='VIDEO'){m.removeAttribute('loop');m.addEventListener('ended',()=>{if(mAct===k&&!hPause)metier((k+1)%4)});m.addEventListener('loadedmetadata',()=>{if(mAct===k)dur=m.duration*1000})}});
+let visible=1;new IntersectionObserver(e=>{visible=e[0].isIntersecting;const m=md[mAct];if(m&&m.tagName==='VIDEO'){visible&&!hPause?m.play().catch(()=>{}):m.pause()}},{threshold:.25}).observe(ouv);
+const hpz=$('hpz');hpz.addEventListener('click',()=>{hPause=!hPause;hpz.setAttribute('aria-pressed',hPause);hpz.setAttribute('aria-label',hPause?'Reprendre la lecture':'Mettre en pause');const m=md[mAct];
+ if(m.tagName==='VIDEO'){hPause?m.pause():m.play().catch(()=>{})}else{const im=m.children[sk];if(im&&im._kb)hPause?im._kb.pause():im._kb.play()}});
+(function boucle(){const now=performance.now(),m=md[mAct];let f;
+ if(m&&m.tagName==='VIDEO')f=m.duration?m.currentTime/m.duration:0;
+ else if(m){if(hPause||!visible)t0+=now-lt;const d=+m.dataset.auto,e=now-t0;pose(m,Math.min(m.children.length-1,Math.floor(e/d)));f=e/dur;if(f>=1&&!hPause&&visible){metier((mAct+1)%4);f=0}}
+ lt=now;sg.forEach((x,k)=>x.style.width=(k<mAct?100:k===mAct?Math.min(100,f*100):0)+'%');requestAnimationFrame(boucle)})();
+mt.forEach((l,i)=>{l.setAttribute('role','button');l.tabIndex=0;l.addEventListener('click',()=>{if(hPause)hpz.click();metier(i,1)});l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();metier(i,1)}})});
+const burg=$('burg');burg.addEventListener('click',()=>{const o=burg.getAttribute('aria-expanded')!=='true';burg.setAttribute('aria-expanded',o);burg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');top.classList.toggle('menu-ouvert',o);document.body.style.overflow=o?'hidden':''});
+document.querySelectorAll('.pil a').forEach(a=>a.addEventListener('click',()=>{if(burg.getAttribute('aria-expanded')==='true')burg.click()}));
+const navL={ecran:'#ecran',conseil:'#conseil',regielive:'#regielive',fin:'#soutenir'};
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.pil a').forEach(a=>{a.getAttribute('href')===navL[e.target.id]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}),{rootMargin:'-45% 0px -50% 0px'});['ouv','ecran','conseil','etapes','regielive','fin'].forEach(id=>io.observe($(id)))}
+const vols=[...document.querySelectorAll('.fin .vol')],fin=$('fin');
+const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+const ease=x=>1-Math.pow(1-x,3);
+function rendu(){
+ const sy=scrollY;
+ haut.classList.toggle('vu',sy>innerHeight);
+ const pt=sy/Math.max(1,document.documentElement.scrollHeight-innerHeight);document.getElementById('pgi').style.top=(pt*152)+'px';document.getElementById('pgb').style.height=(pt*156)+'px';
+ const r=ecr.getBoundingClientRect(),rf=fin.getBoundingClientRect();
+ const ro=ouv.getBoundingClientRect();top.classList.toggle('fond',sy>40);const rt=document.getElementById('etapes').getBoundingClientRect();top.classList.toggle('graph',(c=>c.top<60&&c.bottom>60)(document.getElementById('regielive').getBoundingClientRect()));top.classList.toggle('sombre',(ro.top<60&&ro.bottom>60)||(r.top<60&&r.bottom>60)||(rt.top<60&&rt.bottom>60)||((c=>c.top<60&&c.bottom>60)(document.getElementById('regielive').getBoundingClientRect()))||(rf.top<60));
+ if(large()&&!calme){
+ }
+}
+let att=0;addEventListener('scroll',()=>{if(!att){att=1;requestAnimationFrame(()=>{att=0;rendu()})}},{passive:true});
+addEventListener('resize',rendu);rendu();
+const RD=6500;let rt0=performance.now(),rHover=0,rStop=0,rVis=0,rlt=performance.now();
+const choisit=i=>{act=-1;montre(i);rt0=performance.now()};
+lst.addEventListener('click',e=>{const li=e.target.closest('li');if(li)choisit(+li.dataset.i)});
+lst.addEventListener('keydown',e=>{const li=e.target.closest('li');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choisit(+li.dataset.i)}});
+tv.addEventListener('mouseenter',()=>rHover=1);tv.addEventListener('mouseleave',()=>rHover=0);
+const rpz=$('rpz');rpz.addEventListener('click',()=>{rStop=!rStop;rpz.setAttribute('aria-pressed',rStop);rpz.setAttribute('aria-label',rStop?'Reprendre le défilement':'Mettre en pause')});
+new IntersectionObserver(e=>{rVis=e[0].isIntersecting},{threshold:.5}).observe(ecr);
+(function rb(){const now=performance.now();if(rHover||rStop||!rVis||calme)rt0+=now-rlt;rlt=now;let f=(now-rt0)/RD;if(f>=1){montre((act+1)%R.length);rt0=now;f=0}
+ [...lst.children].forEach((l,k)=>{const b=l.lastChild;if(b&&b.tagName==='I')b.style.width=(k===act&&!calme?Math.min(100,f*100):0)+'%'});requestAnimationFrame(rb)})();
+
+/* défilement à un cran : une molette ou une flèche = une étape */
+const pas=()=>{const vh=innerHeight,o=el=>el.getBoundingClientRect().top+scrollY,L=[0];
+ L.push(o(ecr));
+ ['conseil','etapes','regielive','fin'].forEach(id=>{const el=$(id),t=o(el);L.push(t);for(let y=t+vh*.85;y<t+el.offsetHeight-vh+10;y+=vh*.85)L.push(Math.min(y,t+el.offsetHeight-vh))});L.push(document.documentElement.scrollHeight-vh);
+ return [...new Set(L.map(Math.round))].sort((a,b)=>a-b)};
+let verrou=0;
+const aller=d=>{const L=pas(),y=scrollY;const c=d>0?L.find(v=>v>y+8):[...L].reverse().find(v=>v<y-8);if(c===undefined)return;verrou=1;scrollTo({top:c,behavior:'smooth'});setTimeout(()=>verrou=0,780)};
+addEventListener('wheel',e=>{if(!large()||calme||e.ctrlKey)return;const souris=e.deltaMode!==0||(Math.abs(e.deltaY)>=50&&Math.abs(e.deltaX)<1&&Math.abs(e.deltaY%1)<.01);if(!souris)return;e.preventDefault();if(verrou||Math.abs(e.deltaY)<4)return;aller(Math.sign(e.deltaY))},{passive:false});
+addEventListener('keydown',e=>{if(!large()||calme||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const k=e.key;
+ if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();if(!verrou)aller(1)}
+ else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();if(!verrou)aller(-1)}});
+
+
+document.querySelectorAll('[data-pl]').forEach(v=>{const im=[...v.querySelectorAll('img')],lg=v.querySelector('p');let i=0;const m=()=>{im.forEach((x,k)=>x.classList.toggle('on',k===i));lg.textContent=im[i].dataset.l};m();if(!calme)setInterval(()=>{i=(i+1)%im.length;m()},4300)});
+document.querySelectorAll('[data-cf]').forEach(v=>{const im=[...v.children],lg=v.nextElementSibling;let i=0;const m=()=>{im.forEach((x,k)=>x.classList.toggle('on',k===i));lg.textContent=im[i].dataset.l};m();if(!calme)setInterval(()=>{i=(i+1)%im.length;m()},3600)});
+haut.addEventListener('click',()=>scrollTo({top:0,behavior:calme?'auto':'smooth'}));
+document.querySelectorAll('.ss:not([data-ch])').forEach(s=>{const im=[...s.children];let i=0;if(!calme)setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},+s.dataset.auto)});
+const vids=document.querySelectorAll('video');
+if(calme)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()));vids.forEach(v=>io.observe(v))}
+}
+</script>
 </body></html>
